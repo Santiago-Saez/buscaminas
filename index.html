@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buscaminas</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>💣 Buscaminas</h1>
+      <p class="subtitle">Sin adivinanzas opcional · primer clic siempre abre área</p>
+    </div>
+    <div class="hud">
+      <div class="hud-item" title="Minas restantes (minas − banderas)">
+        <span class="hud-label">🚩</span>
+        <span id="flagsLeft" class="hud-value">10</span>
+      </div>
+      <button id="faceBtn" class="face" title="Nuevo juego">🙂</button>
+      <div class="hud-item" title="Tiempo en segundos">
+        <span class="hud-label">⏱️</span>
+        <span id="timer" class="hud-value">0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel controls">
+    <div class="diff-row" role="group" aria-label="Dificultad">
+      <button class="diff active" data-diff="facil">Principiante<br><small>9×9 · 10</small></button>
+      <button class="diff" data-diff="medio">Intermedio<br><small>16×16 · 40</small></button>
+      <button class="diff" data-diff="dificil">Experto<br><small>30×16 · 99</small></button>
+      <button class="diff" data-diff="custom">Personalizado</button>
+    </div>
+
+    <div id="customRow" class="custom-row hidden">
+      <label>Filas <input id="inRows" type="number" min="8" max="30" value="12" /></label>
+      <label>Columnas <input id="inCols" type="number" min="8" max="30" value="12" /></label>
+      <label>Minas <input id="inMines" type="number" min="5" max="400" value="20" /></label>
+      <button id="applyCustom" class="btn">Aplicar</button>
+    </div>
+
+    <div class="opts-row">
+      <label class="switch">
+        <input id="noGuess" type="checkbox" checked />
+        <span class="slider"></span>
+        <span class="switch-text">Garantizar resoluble sin adivinar <small>(solucionador lógico)</small></span>
+      </label>
+      <button id="newGame" class="btn primary">🔄 Nuevo juego</button>
+      <button id="flagModeBtn" class="btn toggle" title="Modo bandera para táctil">🚩 modo: OFF</button>
+    </div>
+    <p id="statusMsg" class="status">Haz clic en cualquier casilla para empezar. El primer clic nunca es mina.</p>
+  </section>
+
+  <main class="board-wrap">
+    <div id="board" class="board" role="grid" aria-label="Tablero de buscaminas"></div>
+  </main>
+
+  <section class="panel bests">
+    <h2>🏆 Mejores tiempos</h2>
+    <p class="hint">Solo cuentan las partidas ganadas (tablero completo sin pisar minas).</p>
+    <ul id="bestList"></ul>
+    <p id="storeNote" class="store-note"></p>
+    <button id="clearBest" class="btn small">Borrar récords</button>
+  </section>
+
+  <footer class="foot">
+    <p>Clic izquierdo: revelar · Clic derecho / pulsación larga: bandera · Clic en número abierto (chord): revelar vecinos · Cascada iterativa con pila explícita.</p>
+    <p id="appVer" class="ver"></p>
+  </footer>
+</div>
+
+<div id="overlay" class="overlay hidden">
+  <div class="modal">
+    <div id="modalEmoji" class="modal-emoji">🎉</div>
+    <h2 id="modalTitle">¡Ganaste!</h2>
+    <p id="modalText"></p>
+    <button id="modalBtn" class="btn primary">Jugar de nuevo</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
